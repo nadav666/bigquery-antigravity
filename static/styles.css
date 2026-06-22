@@ -1,0 +1,191 @@
+/* styles.css – premium glassmorphic UI */
+:root {
+    --bg: #111418;
+    --surface: #1b1f26;
+    --surface-2: #222833;
+    --border: rgba(255, 255, 255, 0.08);
+    --primary: #4285F4;
+    --primary-hover: #5b95f5;
+    --accent: #ea4c89;
+    --text: #eef3fb;
+    --text-muted: #b7c2d0;
+    --text-faint: #8c98a8;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --transition: 180ms ease;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    min-height: 100%;
+    font-family: Inter, system-ui, sans-serif;
+    background:
+        radial-gradient(circle at top, rgba(66, 133, 244, 0.12), transparent 30%),
+        linear-gradient(180deg, #111418 0%, #151922 100%);
+    color: var(--text);
+}
+
+body {
+    padding: 32px 20px;
+}
+
+main.glass {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 32px;
+    background: rgba(27, 31, 38, 0.88);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+}
+
+h1 {
+    margin: 0 0 24px;
+    text-align: center;
+    color: var(--primary);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+button {
+    cursor: pointer;
+    font: inherit;
+    border: none;
+    transition:
+        transform var(--transition),
+        background var(--transition),
+        box-shadow var(--transition),
+        opacity var(--transition);
+}
+
+button:hover {
+    transform: translateY(-1px);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: var(--primary);
+    color: white;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(66, 133, 244, 0.25);
+}
+
+.btn:hover {
+    background: var(--primary-hover);
+}
+
+.btn:disabled {
+    opacity: 0.7;
+    transform: none;
+    cursor: wait;
+}
+
+.spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255,255,255,0.28);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.hidden {
+    display: none;
+}
+
+.notes {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+}
+
+.notes li {
+    padding: 20px 20px 16px;
+    background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+}
+
+.notes li:hover {
+    border-left-color: #7ba7f7;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+
+.note-title {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 6px;
+}
+
+.note-meta {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.note-summary {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text);
+    margin-bottom: 14px;
+}
+
+.tweet-btn {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    background: var(--accent);
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 8px 14px;
+    box-shadow: 0 8px 18px rgba(234, 76, 137, 0.2);
+}
+
+.tweet-btn:hover {
+    background: #f05b95;
+}
+
+.error {
+    color: #ffb4b4;
+    background: rgba(255, 89, 89, 0.08);
+    border-left-color: #ff6b6b !important;
+}
+
+@media (max-width: 640px) {
+    body {
+        padding: 16px;
+    }
+
+    main.glass {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .note-title {
+        font-size: 1.2rem;
+    }
+}
